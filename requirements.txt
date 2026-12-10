@@ -1,0 +1,6 @@
+transformers
+datasets
+evaluate
+torch
+accelerate
+scikit-learn
