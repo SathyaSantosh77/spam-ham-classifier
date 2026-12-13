@@ -15,6 +15,11 @@ It can be used for SMS filtering, email pre-screening, or any application requir
 - **Dataset**: Custom spam/ham dataset (e.g., SMS Spam Collection)
 - **Fine-tuned epochs**: 3
 - **Framework**: Hugging Face Transformers
+## 📊 Data
+
+`SMS_Spam.csv` has **5,574 messages**: 4,827 ham (86.6%) and 747 spam (13.4%). Because the classes are imbalanced,
+accuracy alone would look good even for a weak model, so F1, precision and recall are reported too.
+
 ## 🧪 Evaluation Results
 | Metric      | Score  |
 |-------------|--------|
