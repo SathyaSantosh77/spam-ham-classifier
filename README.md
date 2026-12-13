@@ -46,6 +46,7 @@ classifier("Congratulations! You won a free gift card!")
 | File | What it is |
 |---|---|
 | `spam-ham-classification.ipynb` | Data loading, tokenisation, fine-tuning bert-base-cased for 3 epochs, evaluation |
+| `predict.py` | Command-line script: `python predict.py "your message"` |
 | `SMS_Spam.csv` | The SMS Spam Collection data used for training and testing |
 
 The fine-tuned weights (433 MB) are on [Hugging Face](https://huggingface.co/Sathya77/spam-ham-classifier).

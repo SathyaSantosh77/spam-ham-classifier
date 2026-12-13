@@ -13,6 +13,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Python files compile
-        run: echo no python files
+        run: python -m py_compile predict.py
       - name: Notebooks are valid JSON
         run: python -c "import json; [json.load(open(n, encoding='utf-8')) for n in ['spam-ham-classification.ipynb']]; print('notebooks ok')"
