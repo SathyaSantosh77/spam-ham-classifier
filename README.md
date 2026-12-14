@@ -41,11 +41,23 @@ classifier("Congratulations! You won a free gift card!")
 - Some borderline spam messages may still be misclassified.  
 - Future improvements: larger training data, multilingual support.
 
+## Reproduce the training
+
+```bash
+pip install -r requirements.txt
+python train.py --output spam-ham-classifier          # about 10 minutes on a laptop GPU
+python train.py --max-steps 20                        # quick smoke test
+```
+
+`train.py` uses the same recipe as the notebook, but with a fixed seed and a stratified 80/20 split, so the test
+numbers can be reproduced. The notebook's split was random, so its exact numbers can differ slightly.
+
 ## Repository
 
 | File | What it is |
 |---|---|
 | `spam-ham-classification.ipynb` | Data loading, tokenisation, fine-tuning bert-base-cased for 3 epochs, evaluation |
+| `train.py` | Reproducible training script (seeded, stratified split) |
 | `predict.py` | Command-line script: `python predict.py "your message"` |
 | `SMS_Spam.csv` | The SMS Spam Collection data used for training and testing |
 
