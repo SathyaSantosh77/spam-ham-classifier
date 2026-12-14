@@ -1,0 +1,23 @@
+from pathlib import Path
+
+from spam_classifier.data import LABELS, clean_text, load_messages, stratified_split
+
+CSV = Path(__file__).resolve().parents[1] / "SMS_Spam.csv"
+
+
+def test_the_real_csv_loads_with_the_bom_header():
+    rows = load_messages(CSV)
+    assert len(rows) == 5574
+    assert sum(1 for _, label in rows if label == LABELS.index("spam")) == 747
+
+
+def test_html_entities_are_unescaped_and_case_is_kept():
+    assert clean_text("  Hi &lt;3 &amp; BYE ") == "Hi <3 & BYE"
+
+
+def test_split_keeps_the_class_ratio_and_is_reproducible():
+    rows = [(f"m{i}", 1 if i % 10 == 0 else 0) for i in range(1000)]
+    train, test = stratified_split(rows, test_size=0.2, seed=1)
+    assert len(test) == 200 and sum(label for _, label in test) == 20
+    assert stratified_split(rows, seed=1) == stratified_split(rows, seed=1)
+    assert not set(train) & set(test)
