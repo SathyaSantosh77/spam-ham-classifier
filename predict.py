@@ -9,6 +9,12 @@ import sys
 from transformers import pipeline
 
 MODEL = "Sathya77/spam-ham-classifier"
+# the published model's config has no label names, so the pipeline returns LABEL_0 / LABEL_1
+NAMES = {"LABEL_0": "ham", "LABEL_1": "spam"}
+
+
+def label_name(label: str) -> str:
+    return NAMES.get(label, label)
 
 
 def read_messages(args):
@@ -26,7 +32,7 @@ def main(messages):
         return 1
     classifier = pipeline("text-classification", model=MODEL)
     for message, result in zip(messages, classifier(messages)):
-        print(f"{result['label']:>4}  {result['score']:.3f}  {message}")
+        print(f"{label_name(result['label']):>4}  {result['score']:.3f}  {message}")
     return 0
 
 
