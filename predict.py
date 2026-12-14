@@ -2,6 +2,7 @@
 
 Usage:
     python predict.py "Congratulations! You won a free gift card!" "See you at 6?"
+    python predict.py --file messages.txt      # one message per line
 """
 import sys
 
@@ -10,7 +11,16 @@ from transformers import pipeline
 MODEL = "Sathya77/spam-ham-classifier"
 
 
+def read_messages(args):
+    """Messages from the command line, or one per non-empty line of --file."""
+    if len(args) == 2 and args[0] == "--file":
+        with open(args[1], encoding="utf-8") as f:
+            return [line.strip() for line in f if line.strip()]
+    return args
+
+
 def main(messages):
+    messages = read_messages(messages)
     if not messages:
         print(__doc__)
         return 1
