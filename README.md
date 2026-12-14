@@ -34,7 +34,7 @@ from transformers import pipeline
 classifier = pipeline("text-classification", model="Sathya77/spam-ham-classifier")
 
 classifier("Congratulations! You won a free gift card!")
-# → [{'label': 'spam', 'score': 0.99}]
+# → [{'label': 'LABEL_1', 'score': 0.99}]   (LABEL_0 = ham, LABEL_1 = spam)
 ```
 ## 🚀 Limitations and Future Work
 - May not generalize perfectly to domains outside SMS/email.  
@@ -45,7 +45,7 @@ classifier("Congratulations! You won a free gift card!")
 
 ```bash
 pip install -r requirements.txt
-python train.py --output spam-ham-classifier          # about 10 minutes on a laptop GPU
+python train.py --output spam-ham-classifier
 python train.py --max-steps 20                        # quick smoke test
 ```
 
