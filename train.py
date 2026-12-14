@@ -10,8 +10,13 @@ import argparse
 
 import torch
 from datasets import Dataset
-from transformers import (AutoModelForSequenceClassification, AutoTokenizer, DataCollatorWithPadding, Trainer,
-                          TrainingArguments)
+from transformers import (
+    AutoModelForSequenceClassification,
+    AutoTokenizer,
+    DataCollatorWithPadding,
+    Trainer,
+    TrainingArguments,
+)
 
 from spam_classifier.data import LABELS, load_messages, stratified_split
 from spam_classifier.metrics import compute_metrics
