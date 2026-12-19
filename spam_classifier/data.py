@@ -10,8 +10,15 @@ def load_messages(path: str = "SMS_Spam.csv"):
     """[(text, label_id)] from a CSV with columns Label, Sentence (an optional UTF-8 BOM is handled)."""
     rows = []
     with open(path, encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
-            rows.append((clean_text(row["Sentence"]), LABELS.index(row["Label"].strip().lower())))
+        reader = csv.DictReader(f)
+        missing = {"Label", "Sentence"} - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"{path}: missing column(s) {', '.join(sorted(missing))}")
+        for row in reader:
+            label = (row["Label"] or "").strip().lower()
+            if label not in LABELS:
+                raise ValueError(f"{path}, line {reader.line_num}: label must be ham or spam, not {row['Label']!r}")
+            rows.append((clean_text(row["Sentence"] or ""), LABELS.index(label)))
     return rows
 
 

@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from spam_classifier.data import LABELS, clean_text, drop_duplicates, load_messages, stratified_split
 
 CSV = Path(__file__).resolve().parents[1] / "SMS_Spam.csv"
@@ -29,3 +31,14 @@ def test_no_message_is_in_both_the_training_and_the_test_set():
     unique = drop_duplicates(rows)
     assert len(unique) == 5160
     assert not set.intersection(*map(set, stratified_split(unique)))
+
+
+@pytest.mark.parametrize("text, message", [
+    ("Label,Text\nham,hi\n", "missing column.*Sentence"),
+    ("Label,Sentence\nham,hi\njunk,hello\n", "line 3: label must be ham or spam, not 'junk'"),
+])
+def test_a_bad_csv_is_explained(tmp_path, text, message):
+    path = tmp_path / "data.csv"
+    path.write_text(text, encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        load_messages(path)
