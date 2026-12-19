@@ -20,6 +20,12 @@ def clean_text(text: str) -> str:
     return html.unescape(text).strip()
 
 
+def drop_duplicates(rows):
+    """Keep the first copy of each message. 414 of the 5,574 messages are repeats, and without this the same text
+    lands in both the training and the test set, which makes the test score look better than it is."""
+    return list(dict.fromkeys(rows))
+
+
 def stratified_split(rows, test_size: float = 0.2, seed: int = 42):
     """Split into (train, test) keeping the ham/spam ratio the same in both, reproducibly."""
     rng = random.Random(seed)

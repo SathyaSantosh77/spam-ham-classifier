@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from spam_classifier.data import LABELS, clean_text, load_messages, stratified_split
+from spam_classifier.data import LABELS, clean_text, drop_duplicates, load_messages, stratified_split
 
 CSV = Path(__file__).resolve().parents[1] / "SMS_Spam.csv"
 
@@ -21,3 +21,11 @@ def test_split_keeps_the_class_ratio_and_is_reproducible():
     assert len(test) == 200 and sum(label for _, label in test) == 20
     assert stratified_split(rows, seed=1) == stratified_split(rows, seed=1)
     assert not set(train) & set(test)
+
+
+def test_no_message_is_in_both_the_training_and_the_test_set():
+    rows = load_messages(CSV)
+    assert set.intersection(*map(set, stratified_split(rows)))            # the raw data leaks
+    unique = drop_duplicates(rows)
+    assert len(unique) == 5160
+    assert not set.intersection(*map(set, stratified_split(unique)))

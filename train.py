@@ -18,7 +18,7 @@ from transformers import (
     TrainingArguments,
 )
 
-from spam_classifier.data import LABELS, load_messages, stratified_split
+from spam_classifier.data import LABELS, drop_duplicates, load_messages, stratified_split
 from spam_classifier.metrics import compute_metrics
 
 BASE = "bert-base-cased"
@@ -38,7 +38,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
-    train_rows, test_rows = stratified_split(load_messages(args.data), test_size=0.2, seed=args.seed)
+    train_rows, test_rows = stratified_split(drop_duplicates(load_messages(args.data)), test_size=0.2, seed=args.seed)
     train_rows, val_rows = stratified_split(train_rows, test_size=0.2, seed=args.seed)
     tokenizer = AutoTokenizer.from_pretrained(BASE)
     model = AutoModelForSequenceClassification.from_pretrained(
