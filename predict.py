@@ -23,6 +23,11 @@ def read_messages(args):
     return args
 
 
+def classify(classifier, messages):
+    """[(ham/spam, score)] for each message. Messages over BERT's 512-token limit are cut instead of crashing."""
+    return [(label_name(r["label"]), r["score"]) for r in classifier(list(messages), truncation=True)]
+
+
 def main(messages):
     messages = read_messages(messages)
     if not messages:
@@ -31,8 +36,8 @@ def main(messages):
     from transformers import pipeline  # imported here so the helpers above work without transformers
 
     classifier = pipeline("text-classification", model=MODEL)
-    for message, result in zip(messages, classifier(messages)):
-        print(f"{label_name(result['label']):>4}  {result['score']:.3f}  {message}")
+    for message, (label, score) in zip(messages, classify(classifier, messages)):
+        print(f"{label:>4}  {score:.3f}  {message}")
     return 0
 
 
