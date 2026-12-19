@@ -46,3 +46,10 @@ def stratified_split(rows, test_size: float = 0.2, seed: int = 42):
     rng.shuffle(train)
     rng.shuffle(test)
     return train, test
+
+
+def train_val_test(path: str = "SMS_Spam.csv", seed: int = 42):
+    """The split used everywhere: repeats removed, 20% test, then 20% of the rest for validation."""
+    train, test = stratified_split(drop_duplicates(load_messages(path)), seed=seed)
+    train, validation = stratified_split(train, seed=seed)
+    return train, validation, test
