@@ -1,3 +1,5 @@
+import pytest
+
 import predict
 
 
@@ -8,7 +10,7 @@ def test_messages_come_from_the_arguments():
 def test_messages_come_from_a_file_one_per_line(tmp_path):
     f = tmp_path / "m.txt"
     f.write_text("hello\n\nWIN NOW\n", encoding="utf-8")
-    assert predict.read_messages(["--file", str(f)]) == ["hello", "WIN NOW"]
+    assert predict.read_messages(["first"], f) == ["first", "hello", "WIN NOW"]
 
 
 def test_raw_labels_are_shown_as_ham_and_spam():
@@ -22,3 +24,10 @@ def test_long_messages_are_truncated_and_labels_are_readable():
         return [{"label": "LABEL_1", "score": 0.9} for _ in messages]
 
     assert predict.classify(classifier, ["free " * 600]) == [("spam", 0.9)]
+
+
+@pytest.mark.parametrize("argv, message", [([], "at least one message"), (["--file", "nowhere.txt"], "no such file")])
+def test_bad_arguments_are_explained(argv, message, capsys):
+    with pytest.raises(SystemExit):
+        predict.main(argv)
+    assert message in capsys.readouterr().err
